@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator Footprint Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:23px;margin:10px 0}
+.sub{color:#94a3b8;font-size:13px}
+.status{background:#263044;padding:8px 12px;border-radius:20px;font-size:12px}
+.card{background:#151e30;border:1px solid #29364d;border-radius:14px;padding:17px;margin-top:16px}
+h2{font-size:17px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.value{font-size:21px;font-weight:bold;margin:8px 0}
+.muted{color:#94a3b8;font-size:12px}
+.green{color:#4ade80}
+.red{color:#fb7185}
+.yellow{color:#fbbf24}
+button{background:#2563eb;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold}
+button:active{opacity:.8}
+ul{padding-left:18px;line-height:2}
+footer{color:#64748b;text-align:center;font-size:12px;margin:24px 0}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>OPERATOR FOOTPRINT PRO</h1>
+<div class="sub">NIFTY & BANKNIFTY Scanner</div>
+</div>
+<div class="status">● NOT CONNECTED</div>
+</header>
+
+<div class="card">
+<h2>Market Overview</h2>
+<div class="grid">
+<div>
+<div class="muted">NIFTY 50</div>
+<div class="value">Waiting...</div>
+<div class="muted">Live feed pending</div>
+</div>
+<div>
+<div class="muted">BANK NIFTY</div>
+<div class="value">Waiting...</div>
+<div class="muted">Live feed pending</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Operator Footprint Signals</h2>
+<div class="muted">3-minute analysis</div>
+<ul>
+<li>Volume Spike: Waiting for data</li>
+<li>VWAP: Waiting for data</li>
+<li>Liquidity Sweep: Waiting for data</li>
+<li>Open Interest: Waiting for data</li>
+<li>Large Trade Activity: Waiting for data</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Trade Setup</h2>
+<div class="muted">No verified signal available</div>
+<div class="grid">
+<div><p class="muted">ENTRY</p>--</div>
+<div><p class="muted">STOP LOSS</p>--</div>
+<div><p class="muted">TARGET</p>--</div>
+<div><p class="muted">RISK / REWARD</p>--</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Scanner Controls</h2>
+<button onclick="alert('Live backend connection is not configured yet.')">Check Connection</button>
+<p class="muted">Live data will appear after secure Upstox backend setup.</p>
+</div>
+
+<footer>
+OPERATOR FOOTPRINT PRO · Version 1.0<br>
+Dashboard preview · Not a live trading signal
+</footer>
+</body>
+</html>
