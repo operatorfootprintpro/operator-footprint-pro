@@ -1,88 +1,112 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operator Footprint Pro</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif;padding:18px}
-header{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:23px;margin:10px 0}
+body{margin:0;background:#080e19;color:#eef2ff;font-family:Arial,sans-serif;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:23px;color:#b9a5ff}
 .sub{color:#94a3b8;font-size:13px}
-.status{background:#263044;padding:8px 12px;border-radius:20px;font-size:12px}
-.card{background:#151e30;border:1px solid #29364d;border-radius:14px;padding:17px;margin-top:16px}
+.card{background:#151e30;border:1px solid #29364d;border-radius:13px;padding:16px;margin:14px 0}
 h2{font-size:17px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.value{font-size:21px;font-weight:bold;margin:8px 0}
+.status{padding:10px;border-radius:8px;background:#3b2630;color:#ffaaaa;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.value{font-size:20px;font-weight:bold;margin-top:8px}
 .muted{color:#94a3b8;font-size:12px}
-.green{color:#4ade80}
-.red{color:#fb7185}
-.yellow{color:#fbbf24}
-button{background:#2563eb;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold}
-button:active{opacity:.8}
-ul{padding-left:18px;line-height:2}
-footer{color:#64748b;text-align:center;font-size:12px;margin:24px 0}
+button{background:#7047d8;color:white;border:0;padding:12px;border-radius:9px;font-size:14px}
+button:active{opacity:.7}
+select{background:#202c40;color:white;padding:12px;border:1px solid #46536a;border-radius:8px}
+.green{color:#4ade80}.red{color:#fb7185}.yellow{color:#fbbf24}
+footer{text-align:center;color:#64748b;font-size:12px;margin:25px}
 </style>
 </head>
 <body>
 <header>
 <div>
-<h1>OPERATOR FOOTPRINT PRO</h1>
-<div class="sub">NIFTY & BANKNIFTY Scanner</div>
+<h1>⚡ OPERATOR FOOTPRINT PRO</h1>
+<div class="sub">NIFTY & BANKNIFTY | Intraday Scanner</div>
 </div>
-<div class="status">● NOT CONNECTED</div>
 </header>
 
 <div class="card">
-<h2>Market Overview</h2>
+<h2>Connection Status</h2>
+<div class="status" id="connection">● Upstox: Not Connected</div>
+<p class="muted">Live market data will appear after secure API setup.</p>
+</div>
+
+<div class="card">
+<h2>Select Instrument</h2>
+<select id="instrument" onchange="changeInstrument()">
+<option value="NIFTY 50">NIFTY 50</option>
+<option value="BANKNIFTY">BANKNIFTY</option>
+</select>
+<div class="value" id="selected">NIFTY 50</div>
+<div class="muted">Market Price: Awaiting live data</div>
+</div>
+
 <div class="grid">
-<div>
-<div class="muted">NIFTY 50</div>
-<div class="value">Waiting...</div>
-<div class="muted">Live feed pending</div>
+<div class="card">
+<div class="muted">Market Trend</div>
+<div class="value yellow">WAIT</div>
 </div>
-<div>
-<div class="muted">BANK NIFTY</div>
-<div class="value">Waiting...</div>
-<div class="muted">Live feed pending</div>
+<div class="card">
+<div class="muted">Operator Activity</div>
+<div class="value yellow">PENDING</div>
 </div>
+<div class="card">
+<div class="muted">Volume Analysis</div>
+<div class="value">—</div>
+</div>
+<div class="card">
+<div class="muted">Open Interest</div>
+<div class="value">—</div>
 </div>
 </div>
 
 <div class="card">
-<h2>Operator Footprint Signals</h2>
-<div class="muted">3-minute analysis</div>
-<ul>
-<li>Volume Spike: Waiting for data</li>
-<li>VWAP: Waiting for data</li>
-<li>Liquidity Sweep: Waiting for data</li>
-<li>Open Interest: Waiting for data</li>
-<li>Large Trade Activity: Waiting for data</li>
-</ul>
+<h2>🎯 Trading Signal</h2>
+<div class="status">WAIT — Live data not connected</div>
+<p>Entry: —</p>
+<p>Stop Loss: —</p>
+<p>Target 1: —</p>
+<p>Target 2: —</p>
+<div class="muted">No trade recommendation until data and signal conditions are verified.</div>
 </div>
 
 <div class="card">
-<h2>Trade Setup</h2>
-<div class="muted">No verified signal available</div>
-<div class="grid">
-<div><p class="muted">ENTRY</p>--</div>
-<div><p class="muted">STOP LOSS</p>--</div>
-<div><p class="muted">TARGET</p>--</div>
-<div><p class="muted">RISK / REWARD</p>--</div>
-</div>
+<h2>🔍 Operator Footprint Analysis</h2>
+<p>Large Buy Orders: <b>Awaiting data</b></p>
+<p>Large Sell Orders: <b>Awaiting data</b></p>
+<p>Volume Spike: <b>Awaiting data</b></p>
+<p>Price Rejection: <b>Awaiting data</b></p>
+<p>OI Confirmation: <b>Awaiting data</b></p>
 </div>
 
 <div class="card">
-<h2>Scanner Controls</h2>
-<button onclick="alert('Live backend connection is not configured yet.')">Check Connection</button>
-<p class="muted">Live data will appear after secure Upstox backend setup.</p>
+<h2>🔔 Alert Center</h2>
+<p id="alert" class="yellow">Scanner is waiting for live market data.</p>
+<button onclick="refreshScanner()">Refresh Scanner</button>
 </div>
 
 <footer>
-OPERATOR FOOTPRINT PRO · Version 1.0<br>
-Dashboard preview · Not a live trading signal
+Operator Footprint Pro v1.0<br>
+Manual Trading | No Auto Orders<br>
+Built for Upstox API
 </footer>
+
+<script>
+function changeInstrument(){
+ document.getElementById("selected").textContent=
+ document.getElementById("instrument").value;
+}
+function refreshScanner(){
+ document.getElementById("alert").textContent=
+ "Live connection pending. No signals generated.";
+}
+</script>
 </body>
 </html>
